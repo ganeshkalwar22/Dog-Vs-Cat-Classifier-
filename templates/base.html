@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dog vs Cat Classifier</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        .box {
+            margin-top: 150px;
+            padding: 20px;
+            background: white;
+            width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            height: 300px;
+        }
+        .upload_box{
+            margin-top: 50px;
+            
+
+        }
+        img {
+            width: 200px;
+            margin-top: 15px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        .btn {
+            margin-top: 5px;
+            margin-right: 100px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Dog 🐶 vs Cat 🐱 Classifier</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="upload_box">
+        <input type="file" name="file" required>
+        </div>
+        <br><br>
+        <div class="btn">
+        <button type="submit">Predict</button>
+        </div>
+    </form>
+
+    {% if prediction %}
+        <h3>Prediction: {{ prediction }}</h3>
+        {%if prediction=="Cat"%}
+        <p> Confidence: {{ 100- Confidence }}%</p>
+        {%endif%}
+        {%if prediction=="Dog"%}
+        <p>Confidence: {{ Confidence }}%</p>
+        {%endif%}
+        
+        <img src="{{ img_path }}">
+    {% endif %}
+</div>
+
+</body>
+</html>
